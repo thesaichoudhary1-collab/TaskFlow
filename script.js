@@ -1,0 +1,68 @@
+const form = document.querySelector('#task-form');
+const input = document.querySelector('#task-input');
+const prioritySelect = document.querySelector('#task-priority');
+const board = document.querySelector('.board');
+const todoList = document.querySelector('#todo .task-list');
+
+// Har column ka count update karna
+function updateCounts() {
+  document.querySelectorAll('.column').forEach(column => {
+    const total = column.querySelectorAll('.task-card').length;
+    column.querySelector('.task-count').textContent = `(${total})`;
+  });
+}
+
+// Card mein Move aur Delete button lagana
+function addButtons(card) {
+  const actions = document.createElement('div');
+  actions.className = 'task-actions';
+  actions.innerHTML = `
+    <button type="button" class="move-btn">Move →</button>
+    <button type="button" class="delete-btn">Delete</button>
+  `;
+  card.append(actions);
+}
+
+// Naya card banana
+function createCard(title, priority) {
+  const label = priority[0].toUpperCase() + priority.slice(1);
+  const card = document.createElement('li');
+  card.className = 'task-card';
+  card.innerHTML = `
+    <h3 class="task-title"></h3>
+    <span class="priority priority-${priority}">${label}</span>
+    <p class="task-due">Added: ${new Date().toLocaleDateString('en-IN')}</p>
+  `;
+  card.querySelector('.task-title').textContent = title;
+  addButtons(card);
+  return card;
+}
+
+// Form submit hone par
+form.addEventListener('submit', event => {
+  event.preventDefault(); // page reload rokta hai
+  const title = input.value.trim();
+  if (!title) return; // khali task add nahi hoga
+  todoList.append(createCard(title, prioritySelect.value));
+  input.value = '';
+  updateCounts();
+});
+
+// Move aur Delete button ke clicks
+board.addEventListener('click', event => {
+  const card = event.target.closest('.task-card');
+  if (!card) return;
+
+  if (event.target.matches('.delete-btn')) {
+    card.remove();
+  } else if (event.target.matches('.move-btn')) {
+    const nextColumn = card.closest('.column').nextElementSibling;
+    if (!nextColumn) return;
+    nextColumn.querySelector('.task-list').append(card);
+  }
+  updateCounts();
+});
+
+// Pehle se bane cards mein bhi buttons
+document.querySelectorAll('.task-card').forEach(addButtons);
+updateCounts();

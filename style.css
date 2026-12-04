@@ -115,3 +115,7 @@ body {
   .board { grid-template-columns: 1fr; }
   .column { min-height: 150px; }
 }
+
+.task-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.task-actions button { padding: 0.3rem 0.7rem; cursor: pointer; }
+#done .move-btn { display: none; }

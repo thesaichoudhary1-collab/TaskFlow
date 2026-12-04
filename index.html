@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Kanban</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">TaskFlow</h1>
+    <form class="task-form" id="task-form">
+      <label class="visually-hidden" for="task-input">Task title</label>
+      <input type="text" id="task-input" placeholder="What needs doing?">
+      <label class="visually-hidden" for="task-priority">Priority</label>
+      <select id="task-priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button type="button">Add task</button>
+    </form>
+  </header>
+
+  <main class="board">
+    <section class="column" id="todo">
+      <h2 class="column-title">To Do <span class="task-count">(3)</span></h2>
+      <ul class="task-list">
+        <li class="task-card">
+          <h3 class="task-title">Design the home page</h3>
+          <span class="priority priority-high">High</span>
+          <p class="task-due">Due: <time datetime="2026-12-08">8 Dec 2026</time></p>
+        </li>
+        <li class="task-card">
+          <h3 class="task-title">Revise C file handling</h3>
+          <span class="priority priority-medium">Medium</span>
+          <p class="task-due">Due: <time datetime="2026-12-10">10 Dec 2026</time></p>
+        </li>
+        <li class="task-card">
+          <h3 class="task-title">Update LinkedIn profile</h3>
+          <span class="priority priority-low">Low</span>
+          <p class="task-due">Due: <time datetime="2026-12-15">15 Dec 2026</time></p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="column" id="in-progress">
+      <h2 class="column-title">In Progress <span class="task-count">(2)</span></h2>
+      <ul class="task-list">
+        <li class="task-card">
+          <h3 class="task-title">Build Kanban layout</h3>
+          <span class="priority priority-high">High</span>
+          <p class="task-due">Due: <time datetime="2026-12-06">6 Dec 2026</time></p>
+        </li>
+        <li class="task-card">
+          <h3 class="task-title">Prepare presentation slides</h3>
+          <span class="priority priority-medium">Medium</span>
+          <p class="task-due">Due: <time datetime="2026-12-09">9 Dec 2026</time></p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="column" id="done">
+      <h2 class="column-title">Done <span class="task-count">(1)</span></h2>
+      <ul class="task-list">
+        <li class="task-card">
+          <h3 class="task-title">Set up GitHub repository</h3>
+          <span class="priority priority-low">Low</span>
+          <p class="task-due">Due: <time datetime="2026-12-03">3 Dec 2026</time></p>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

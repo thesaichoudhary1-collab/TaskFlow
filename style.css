@@ -1,0 +1,117 @@
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --column-bg: #e7ecf5;
+  --text: #1c2536;
+  --muted: #5b6578;
+  --accent: #0b2a5b;
+  --low-bg: #dcf5e3;
+  --low-text: #17683a;
+  --medium-bg: #fff0c9;
+  --medium-text: #805500;
+  --high-bg: #fde0e0;
+  --high-text: #a31d1d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.task-form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.task-form input,
+.task-form select,
+.task-form button {
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.task-form input { width: 16rem; max-width: 100%; }
+
+.task-form button {
+  background: #3b82f6;
+  color: var(--surface);
+  cursor: pointer;
+}
+
+.task-form button:hover { background: #2563eb; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.column {
+  min-width: 0;
+  min-height: 400px;
+  padding: 1rem;
+  background: var(--column-bg);
+  border-radius: 10px;
+}
+
+.column-title { font-size: 1.1rem; margin-bottom: 1rem; }
+.task-count { color: var(--muted); font-weight: normal; }
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.task-card {
+  padding: 0.9rem;
+  background: var(--surface);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.task-title { font-size: 1rem; margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+
+.priority {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.priority-low { background: var(--low-bg); color: var(--low-text); }
+.priority-medium { background: var(--medium-bg); color: var(--medium-text); }
+.priority-high { background: var(--high-bg); color: var(--high-text); }
+
+.task-due { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Stretch goal: stack columns on narrow screens */
+@media (max-width: 699px) {
+  .board { grid-template-columns: 1fr; }
+  .column { min-height: 150px; }
+}

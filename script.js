@@ -66,3 +66,49 @@ board.addEventListener('click', event => {
 // Pehle se bane cards mein bhi buttons
 document.querySelectorAll('.task-card').forEach(addButtons);
 updateCounts();
+
+// ===== Drag and Drop =====
+let draggedCard = null;
+
+// Purane cards ko draggable banana
+document.querySelectorAll('.task-card').forEach(card => card.draggable = true);
+
+// Naye cards ko bhi draggable banana
+form.addEventListener('submit', () => {
+  document.querySelectorAll('.task-card').forEach(card => card.draggable = true);
+});
+
+board.addEventListener('dragstart', event => {
+  draggedCard = event.target.closest('.task-card');
+  if (!draggedCard) return;
+  event.dataTransfer.setData('text/plain', ''); // Firefox ke liye
+  draggedCard.classList.add('dragging');
+});
+
+board.addEventListener('dragend', () => {
+  if (draggedCard) draggedCard.classList.remove('dragging');
+  draggedCard = null;
+  document.querySelectorAll('.column').forEach(c => c.classList.remove('drag-over'));
+});
+
+document.querySelectorAll('.column').forEach(column => {
+  column.addEventListener('dragover', event => {
+    if (!draggedCard) return;
+    event.preventDefault(); // iske bina drop nahi hota
+    column.classList.add('drag-over');
+  });
+
+  column.addEventListener('dragleave', event => {
+    if (!column.contains(event.relatedTarget)) {
+      column.classList.remove('drag-over');
+    }
+  });
+
+  column.addEventListener('drop', event => {
+    if (!draggedCard) return;
+    event.preventDefault();
+    column.querySelector('.task-list').append(draggedCard);
+    column.classList.remove('drag-over');
+    updateCounts();
+  });
+});

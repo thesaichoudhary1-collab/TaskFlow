@@ -119,3 +119,58 @@ body {
 .task-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
 .task-actions button { padding: 0.3rem 0.7rem; cursor: pointer; }
 #done .move-btn { display: none; }
+
+/* ===== Sundar look ===== */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff, #fdf2f8);
+}
+
+.app-header {
+  background: linear-gradient(90deg, #4338ca, #7c3aed, #be185d);
+  box-shadow: 0 4px 16px rgba(76, 29, 149, 0.3);
+}
+
+.task-form button {
+  background: var(--surface);
+  color: #5b21b6;
+  font-weight: 700;
+}
+.task-form button:hover { background: #ede9fe; }
+
+.column {
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 16px;
+  border-top: 5px solid;
+  box-shadow: 0 6px 20px rgba(30, 27, 75, 0.08);
+}
+#todo { border-top-color: #6366f1; }
+#in-progress { border-top-color: #f59e0b; }
+#done { border-top-color: #10b981; }
+
+.task-count {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0 0.5rem;
+  background: var(--surface);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.task-card {
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(30, 27, 75, 0.15);
+}
+
+.task-actions button {
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.task-actions .move-btn { background: #e0e7ff; color: #3730a3; }
+.task-actions .delete-btn { background: #fee2e2; color: #991b1b; }
+.task-actions button:hover { filter: brightness(0.95); }

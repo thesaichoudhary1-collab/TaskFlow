@@ -240,3 +240,16 @@ body {
 
   .board { padding-left: 70px; }
 }
+
+
+@media (min-width: 900px) {
+  .task-form {
+    width: 300px;
+    padding-right: 50px;
+    transform: translateX(-250px);
+  }
+  .task-form:hover,
+  .task-form:focus-within { transform: translateX(0); }
+  .task-form::after { right: 12px; }
+  .board { padding-left: 70px; }
+}

@@ -178,3 +178,11 @@ body {
 .task-card { cursor: grab; }
 .task-card.dragging { opacity: 0.4; }
 .column.drag-over { outline: 3px dashed #7c3aed; outline-offset: -6px; }
+
+.task-note {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}

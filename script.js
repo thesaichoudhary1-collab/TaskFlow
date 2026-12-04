@@ -25,16 +25,36 @@ function addButtons(card) {
 
 // Naya card banana
 function createCard(title, priority) {
+  const noteInput = document.querySelector('#task-note');
+  const dateInput = document.querySelector('#task-date');
+  const note = noteInput.value.trim();
+  const date = dateInput.value;
+
   const label = priority[0].toUpperCase() + priority.slice(1);
+  const dueText = date
+    ? new Date(date + 'T00:00').toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'short', year: 'numeric'
+      })
+    : 'Not set';
+
   const card = document.createElement('li');
   card.className = 'task-card';
   card.innerHTML = `
     <h3 class="task-title"></h3>
     <span class="priority priority-${priority}">${label}</span>
-    <p class="task-due">Added: ${new Date().toLocaleDateString('en-IN')}</p>
+    <p class="task-note"></p>
+    <p class="task-due">Due: ${dueText}</p>
   `;
   card.querySelector('.task-title').textContent = title;
+
+  const noteElement = card.querySelector('.task-note');
+  if (note) noteElement.textContent = note;
+  else noteElement.remove();
+
   addButtons(card);
+
+  noteInput.value = '';
+  dateInput.value = '';
   return card;
 }
 

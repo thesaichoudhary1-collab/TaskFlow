@@ -1,8 +1,11 @@
 const form = document.querySelector('#task-form');
 const input = document.querySelector('#task-input');
 const prioritySelect = document.querySelector('#task-priority');
+const noteInput = document.querySelector('#task-note');
+const dateInput = document.querySelector('#task-date');
 const board = document.querySelector('.board');
 const todoList = document.querySelector('#todo .task-list');
+let draggedCard = null;
 
 // Har column ka count update karna
 function updateCounts() {
@@ -12,8 +15,8 @@ function updateCounts() {
   });
 }
 
-// Card mein Move aur Delete button lagana
-function addButtons(card) {
+// Card mein buttons lagana aur use draggable banana
+function setupCard(card) {
   const actions = document.createElement('div');
   actions.className = 'task-actions';
   actions.innerHTML = `
@@ -21,20 +24,14 @@ function addButtons(card) {
     <button type="button" class="delete-btn">Delete</button>
   `;
   card.append(actions);
+  card.draggable = true;
 }
 
 // Naya card banana
-function createCard(title, priority) {
-  const noteInput = document.querySelector('#task-note');
-  const dateInput = document.querySelector('#task-date');
-  const note = noteInput.value.trim();
-  const date = dateInput.value;
-
+function createCard(title, priority, note, date) {
   const label = priority[0].toUpperCase() + priority.slice(1);
   const dueText = date
-    ? new Date(date + 'T00:00').toLocaleDateString('en-GB', {
-        day: 'numeric', month: 'short', year: 'numeric'
-      })
+    ? new Date(date + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
     : 'Not set';
 
   const card = document.createElement('li');
@@ -46,33 +43,29 @@ function createCard(title, priority) {
     <p class="task-due">Due: ${dueText}</p>
   `;
   card.querySelector('.task-title').textContent = title;
-
   const noteElement = card.querySelector('.task-note');
   if (note) noteElement.textContent = note;
   else noteElement.remove();
-
-  addButtons(card);
-
-  noteInput.value = '';
-  dateInput.value = '';
+  setupCard(card);
   return card;
 }
 
-// Form submit hone par
+// Naya task add karna
 form.addEventListener('submit', event => {
-  event.preventDefault(); // page reload rokta hai
+  event.preventDefault();
   const title = input.value.trim();
-  if (!title) return; // khali task add nahi hoga
-  todoList.append(createCard(title, prioritySelect.value));
+  if (!title) return;
+  todoList.append(createCard(title, prioritySelect.value, noteInput.value.trim(), dateInput.value));
   input.value = '';
+  noteInput.value = '';
+  dateInput.value = '';
   updateCounts();
 });
 
-// Move aur Delete button ke clicks
+// Move aur Delete
 board.addEventListener('click', event => {
   const card = event.target.closest('.task-card');
   if (!card) return;
-
   if (event.target.matches('.delete-btn')) {
     card.remove();
   } else if (event.target.matches('.move-btn')) {
@@ -83,25 +76,11 @@ board.addEventListener('click', event => {
   updateCounts();
 });
 
-// Pehle se bane cards mein bhi buttons
-document.querySelectorAll('.task-card').forEach(addButtons);
-updateCounts();
-
-// ===== Drag and Drop =====
-let draggedCard = null;
-
-// Purane cards ko draggable banana
-document.querySelectorAll('.task-card').forEach(card => card.draggable = true);
-
-// Naye cards ko bhi draggable banana
-form.addEventListener('submit', () => {
-  document.querySelectorAll('.task-card').forEach(card => card.draggable = true);
-});
-
+// Drag and drop
 board.addEventListener('dragstart', event => {
   draggedCard = event.target.closest('.task-card');
   if (!draggedCard) return;
-  event.dataTransfer.setData('text/plain', ''); // Firefox ke liye
+  event.dataTransfer.setData('text/plain', '');
   draggedCard.classList.add('dragging');
 });
 
@@ -114,16 +93,12 @@ board.addEventListener('dragend', () => {
 document.querySelectorAll('.column').forEach(column => {
   column.addEventListener('dragover', event => {
     if (!draggedCard) return;
-    event.preventDefault(); // iske bina drop nahi hota
+    event.preventDefault();
     column.classList.add('drag-over');
   });
-
   column.addEventListener('dragleave', event => {
-    if (!column.contains(event.relatedTarget)) {
-      column.classList.remove('drag-over');
-    }
+    if (!column.contains(event.relatedTarget)) column.classList.remove('drag-over');
   });
-
   column.addEventListener('drop', event => {
     if (!draggedCard) return;
     event.preventDefault();
@@ -132,3 +107,6 @@ document.querySelectorAll('.column').forEach(column => {
     updateCounts();
   });
 });
+
+document.querySelectorAll('.task-card').forEach(setupCard);
+updateCounts();
